@@ -3,24 +3,23 @@
   <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/activity.webp" width="100%" alt="gemchanger — a year of GitHub contributions. The red line shows weekly contributions.">
 </picture>
 
-I’m building a collection of small, reproducible experiments in quantitative finance and machine learning.
+I lead growth at a crypto company and advise a private equity fund. I also write about quantitative trading.
 
-I start with a market question, write the simplest model I can, and test what a more complex one adds. The first question is [how long a volatility forecast should remember a shock](https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md).
+I started sharing my market notes on X because people kept asking for copies. The audience grew to 30,000 in six months.
 
-<p><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.py"><img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/nav-code.png" alt="Python source" title="Python source" height="36"></a>&nbsp;<a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/chart.md"><img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/nav-chart.png" alt="About the activity chart" title="About the activity chart" height="36"></a>&nbsp;<a href="https://github.com/gemchange-ltd/gemchange-ltd/commits/main/"><img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/history.png" alt="Project history" title="Project history" height="36"></a>&nbsp;<a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md"><img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/nav-note.png" alt="Read the study" title="Read the study" height="36"></a></p>
+**Experience**
 
-**Research interests**
+- **Finance** · I studied economics and finance with a focus on oil and gas. I started in venture capital, then worked on private equity buyouts and helped companies prepare for IPOs.
+- **Ventures** · I founded a private research group covering equities and crypto. I also founded a prediction market startup. It reached 1,500 daily users before we stopped development.
+- **Growth** · I ranked in the top 1% of affiliates on a prediction market platform, bringing in over 20,000 users.
 
-- **Volatility** — How quickly should a forecast adjust when markets calm down?
-- **Options** — When do option prices imply more volatility than we end up seeing?
-- **Portfolio construction** — How much does a small forecasting error change the positions we take?
+**Writing**
 
-**Experiment 01 · How long does a shock linger?**
+Three essays on quantitative trading, simulation and order books drew over 13 million views. My simulation guide inspired seven Python tools. My introduction to quantitative trading was translated into Chinese.
 
-- **1,000 synthetic market paths** with a jump from 10% to 40% volatility for ten sessions.
-- **20 quiet sessions** before the first shock observation dropped out of the 30-day window.
-- **16% lower mean absolute error** when recent returns carried more weight, averaged across the shock and recovery.
+**On GitHub** · I’m turning my notes into Python examples and exploring how machine learning can help forecast volatility.
 
-Next I’ll test whether a neural network can beat both forecasts on historical data it hasn’t seen.
-
-<p><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md#sample"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-0.png"><img width="20%" src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-0.webp" alt="Sample — 1,000 simulated paths" title="Sample — 1,000 simulated paths"></picture></a><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md#shock"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-1.png"><img width="20%" src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-1.webp" alt="Shock — 10 sessions" title="Shock — 10 sessions"></picture></a><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md#window"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-2.png"><img width="20%" src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-2.webp" alt="Window — 30 days" title="Window — 30 days"></picture></a><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md#decay"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-3.png"><img width="20%" src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-3.webp" alt="Decay — 0.94" title="Decay — 0.94"></picture></a><a href="https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md#results"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-4.png"><img width="20%" src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/field-4.webp" alt="Result — 16% lower mean absolute error" title="Result — 16% lower mean absolute error"></picture></a></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/record.png">
+  <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/record.webp" width="100%" alt="30K followers and 100M+ views on X, 20K+ users referred, 10K+ waitlist signups and 1,500+ daily users.">
+</picture>
