@@ -1,7 +1,8 @@
-![Quant & AI — public activity over the past year. Red flowers mark active days.](activity.gif)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/activity.png">
+  <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/activity.webp" width="100%" alt="gemchanger — a year of GitHub contributions. Each tree marks an active day.">
+</picture>
 
-I’m getting back to writing about quantitative finance and AI. I’ll share short notes here, along with the code to reproduce each experiment.
+I write about quantitative finance and machine learning. I’m interested in how we price options and build portfolios when volatility changes.
 
-My interests are option pricing, portfolio construction, and how models behave when markets change.
-
-**First question** · Can a neural network forecast next month’s volatility better than a simple estimate based on the past 30 days? I’m especially curious about the weeks when the two disagree most.
+First up, I’ll test whether a neural network can forecast volatility better than a 30-day rolling estimate. I’ll post the code here alongside my notes.
