@@ -3,21 +3,29 @@
   <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/activity.webp" width="100%" alt="gemchanger — a year of GitHub contributions. The red line shows weekly contributions.">
 </picture>
 
-I lead growth at a crypto company and advise a private equity fund. I also write about quantitative trading.
-
-I started sharing my market notes on X because people kept asking for copies. The audience grew to 30,000 in six months.
+I studied oil and gas finance and worked in private equity before moving into crypto. When people started asking for my market notes, I began publishing them on X.
 
 **Experience**
 
-- **Finance** · I studied economics and finance with a focus on oil and gas. I started in venture capital, then worked on private equity buyouts and helped companies prepare for IPOs.
-- **Ventures** · I founded a private research group covering equities and crypto. I also founded a prediction market startup. It reached 1,500 daily users before we stopped development.
-- **Growth** · I ranked in the top 1% of affiliates on a prediction market platform, bringing in over 20,000 users.
+- **Head of Growth** · Crypto platform · Current
+- **Advisor** · Private equity fund · Current
+- **Founder** · Prediction market startup accepted into a verified builder program
+- **Founder** · Private research group covering equities and crypto
+- **Private Equity & Investment Banking** · Buyouts and IPO preparation
+- **In-house Analyst** · Started my career in venture capital
+- **Early crypto** · Helped grow a decentralized exchange community and joined a digital art collective
 
-**Writing**
+**Milestones**
 
-Three essays on quantitative trading, simulation and order books drew over 13 million views. My simulation guide inspired seven Python tools. My introduction to quantitative trading was translated into Chinese.
+- **0 → 30K followers** and **100M+ views** on X in six months
+- **Top 1%** of affiliates on a prediction market platform · **20K+** new users referred
+- **1,500+ daily users** at my startup · **10K+** waitlist signups and **4M** announcement views
+- **13.7M+ views** across three essays on quantitative trading
+- **7 Python tools** inspired by my simulation guide
+- **2 publications** ran my quant guide in Chinese. A third adapted it.
+- **Media** · Two crypto outlets cited my research, and I appeared on a live interview show.
 
-**On GitHub** · I’m turning my notes into Python examples and exploring how machine learning can help forecast volatility.
+**On GitHub** · Python experiments in quantitative finance and machine learning.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/record.png">
