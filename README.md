@@ -1,12 +1,14 @@
-![Signal — notes on machine learning and markets](signal.gif)
+![Quant & AI — research notes and code](quant-ai.gif)
 
-I’m interested in how models learn from noisy data, especially when markets change.
+I’m getting back to writing about quantitative finance and AI. I’ll share short notes here, along with the code to reproduce each experiment.
 
-**Questions I’m exploring**
+My interests are option pricing, portfolio construction, and how models behave when markets change.
 
-- How much of a forecast survives a shift in market conditions?
-- When does a simple baseline beat a neural network?
+**First question** · Can a neural network forecast next month’s volatility better than a simple estimate based on the past 30 days? I’m especially curious about the weeks when the two disagree most.
 
-![A snake follows the horizon. Each tree marks a day with public contributions.](garden.svg)
+<details>
+<summary>Contribution garden</summary>
 
-[Harmonic curves](curve.py) · [Contribution garden](garden.py)
+![Public contributions over the past year. Each flower marks an active day.](garden.svg)
+
+</details>
