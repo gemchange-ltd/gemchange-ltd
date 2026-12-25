@@ -39,20 +39,25 @@ rng = random.Random(192)
 y,x = np.mgrid[:H,:W].astype('float32')
 ground = 136 + (x-300)**2/1910
 depth = y-ground
-noise = np.random.default_rng(31).normal(0,1.8,(H,W))
+noise = np.random.default_rng(31).normal(0,1.1,(H,W))
 def rgb(a,b,c):
     return np.stack(np.broadcast_arrays(a,b,c),-1)
 def image(data):
     return Image.fromarray(np.clip(data+noise[:,:,None],0,255).astype('uint8'))
 
-glow = np.exp(-abs(depth)/22)
-halo = np.exp(-((x-522)**2+(y-51)**2)/1050)
-sky = rgb(6+12*glow+halo*11,13+90*glow+halo*37+y*.1,34+147*glow+halo*56+y*.19)
-ocean = rgb(5+glow*20,16+glow*132,36+glow*107)
-ocean += (np.sin(x*.026+y*.16+np.sin(x*.03))*4)[:,:,None]
-sky = np.where((depth>=0)[:,:,None],ocean,sky)
-sky[(depth>=0)&(depth<1.6)] = [151,252,230]
-stars=[(rng.randrange(W),rng.randrange(128),rng.random()*tau,rng.random()) for _ in range(158)]
+# Warm paper, two layers of stippled hills and a curved ink foreground.
+paper = np.array([250,249,245])
+sky = np.broadcast_to(paper,(H,W,3)).copy()
+grain = np.random.default_rng(83).random((H,W))
+for k in range(2):
+    ridge = 124 + 18*k + 10*np.sin(x*.032+k*9)+7*np.sin(x*.081+k)+3*np.sin(x*.17)+1.2*np.sin(x*.82)
+    ridge += 21*np.exp(-((x-305)/148)**2)-12*(x/600)**3
+    mask = (y>ridge) & (grain<(.16+.18*k)*np.exp(-(y-ridge)/35))
+    sky[mask] = [161-39*k,155-40*k,141-37*k]
+sky[depth>=0] = [27,26,23]
+sky[(depth>=0)&(depth<1)] = [86,82,73]
+sky[(depth>1)&(grain<.08*np.exp(-depth/44))] = [82,77,68]
+background=image(sky)
 layer=Image.new('RGBA',(W,H))
 draw=ImageDraw.Draw(layer)
 # One column per week, Sunday at the horizon.
@@ -63,63 +68,65 @@ for row in range(7):
         u=round(300+(week-26)*(9.85+.07*row))
         v=round(144+(u-300)**2/1910+row*11)
         level=days[day]
-        draw.ellipse((u-4,v-1,u+4,v+1),fill='#0b343e')
+        draw.ellipse((u-4,v-1,u+4,v+1),fill='#181713')
         if not level:
-            draw.line((u-1,v-1,u+1,v-1),fill='#497984')
-            draw.point((u,v-2),fill='#76b3ae')
+            draw.line((u-1,v-1,u+1,v-1),fill='#716e63')
+            draw.point((u,v-2),fill='#9e9886')
             continue
-        dark,mid,light=[None,('#07604e','#19ac78','#7de9a6'),('#09614e','#43cd78','#b1f383'),('#954427','#f69a37','#ffdd76'),('#982f35','#f65532','#ffac57')][level]
-        draw.line((u,v-5,u,v-1),fill='#693b32')
+        dark,mid,light=[None,('#918a78','#ded7c4','#fffbed'),('#b69067','#f0ca91','#fff2d1'),('#952c1b','#d74b28','#ff9465'),('#aa2414','#fa5326','#ffbc8b')][level]
+        draw.line((u,v-5,u,v-1),fill='#b49d77')
         h=9+level*2+rng.randrange(3)
         for j in range(h-2):
             w=min(4,int(j*.55)-(1 if j in (4,7,10) else 0))
             w=max(0,w)
             yy=v-h+j
-            draw.line((u-w-1,yy,u+w+1,yy),fill='#083945')
+            draw.line((u-w-1,yy,u+w+1,yy),fill='#211e1b')
             draw.line((u-w,yy,u+w,yy),fill=dark)
             draw.line((u-w,yy,u,yy),fill=mid)
             if j%3: draw.point((u-w,yy),fill=light)
         draw.line((u,v-h,u,v-h+1),fill=light)
 
-# A white fox on the ridge.
+# A red fox on the ridge.
 fox=['                    #   #  ','                   ### ##  ','##                 ####### ',' ###              ####.### ','  ##########  ###########..','   #####################   ','     #################     ','         ####    ####      ','         ##       ##       ','        ##         ##      ']
 for j,line in enumerate(fox):
     for i,c in enumerate(line):
-        if c!=' ': draw.point((118+i,148+j),fill='#ffefe0' if c=='#' else '#132336')
+        if c!=' ': draw.point((100+i,146+j),fill='#b52c19' if c=='#' else '#211e1b')
 
 def label(s,baseline,size,colour):
     f=ImageFont.truetype('fonts/Newsreader-Regular.ttf',size*2)
     return f,s,baseline,colour
-labels=[label('gemchanger',86,53,'#fffaf0'),label(f'{total:,} contributions in the last year',263,15,'#d8eeeb')]
+labels=[label('gemchanger',84,60,'#191815'),label(f'{total:,} contributions in the last year',261,15,'#faf9f5')]
+
+def flower(g,x,y,r,angle):
+    for n in range(12):
+        a=angle+n*tau/12
+        points=[]
+        for j in range(28):
+            t=j*tau/28
+            u,v=r*(.67+.34*cos(t)),r*.115*sin(t)
+            points.append((round(x+u*cos(a)-v*sin(a)),round(y+u*sin(a)+v*cos(a))))
+        g.polygon(points,fill='#b52c19')
+    d=round(r*.34)
+    g.ellipse((x-d,y-d,x+d,y+d),fill='#191815')
+
 def render(phase):
-    wave=67+16*np.sin(x*.019+phase)+12*np.cos(x*.039+phase*.5+y*.008)
-    d=wave-y
-    curtain=np.exp(-np.abs(d)/32)*np.clip(1+d*.09,0,1)
-    curtain*=.54+.25*np.sin(x*.081+y*.014+phase)+.12*np.cos(x*.38+phase)+.09*np.cos(x*.93+y*.023)
-    curtain*=.3+.7*np.clip(abs(x-300)/173,0,1)
-    curtain[depth>=0]=0
-    im=image(sky+rgb(curtain*5,curtain*127,curtain*94))
+    im=background.copy()
     g=ImageDraw.Draw(im)
-    for u,v,p,r in stars:
-        k=int(137+88*sin(p+phase))
-        col=(k,k,min(255,k+34))
-        if r>.94:
-            g.line((u-1,v,u+1,v),fill=col)
-            g.line((u,v-2,u,v+2),fill=col)
-        g.point((u,v),fill=col)
-    for i in range(-16,17):
-        for j in range(-16,17):
-            if i*i+j*j<=225 and (i-7)**2+(j+5)**2>196:
-                g.point((522+i,51+j),fill='#fff6d5')
+    for i in range(5):
+        u=round((phase/tau*720-60+i*14)%720-60)
+        v=round(115+4*sin(phase*3)+abs(i-2)*4)
+        lift=round(2*sin(phase*18+i))
+        g.line([(u-3,v-lift),(u,v+1),(u+3,v-lift)],fill='#39332c')
     im.paste(layer,mask=layer.getchannel('A'))
     im=im.resize((1200,560),Image.Resampling.NEAREST)
     g=ImageDraw.Draw(im)
     for f,s,b,c in labels:
-        g.text((600,b*2+3),s,font=f,fill="#061426",anchor="ms")
         g.text((600,b*2),s,font=f,fill=c,anchor='ms')
+    flower(g,1009,119,55,phase/12)
+    flower(g,262,78,27,-phase/12)
     return im
 
 still=render(0)
 still.save('activity.png')
-frames=[render(tau*2*i/72) for i in range(72)]
-frames[0].save('activity.webp',save_all=True,append_images=frames[1:],duration=125,loop=0,quality=84,method=3)
+frames=[render(tau*i/120) for i in range(120)]
+frames[0].save('activity.webp',save_all=True,append_images=frames[1:],duration=100,loop=0,lossless=True,method=2)
