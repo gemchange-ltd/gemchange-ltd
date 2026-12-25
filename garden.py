@@ -25,7 +25,6 @@ if len(days) < 350:
 end = max(days)
 start = end - timedelta(days=(end.weekday()+1)%7 + 52*7)
 import re
-import random
 import numpy as np
 from math import sin, cos, pi, tau
 from PIL import Image, ImageDraw, ImageFont
@@ -34,99 +33,88 @@ counts = re.findall(r'>([0-9,]+) contributions? on ', html)
 if len(counts) != sum(bool(v) for v in days.values()):
     raise ValueError("Unexpected public contribution count")
 total = sum(int(v.replace(',', '')) for v in counts)
-W,H = 600,280
-rng = random.Random(192)
-y,x = np.mgrid[:H,:W].astype('float32')
-ground = 136 + (x-300)**2/1910
-depth = y-ground
-noise = np.random.default_rng(31).normal(0,1.1,(H,W))
-def rgb(a,b,c):
-    return np.stack(np.broadcast_arrays(a,b,c),-1)
-def image(data):
-    return Image.fromarray(np.clip(data+noise[:,:,None],0,255).astype('uint8'))
 
-# Warm paper, two layers of stippled hills and a curved ink foreground.
-paper = np.array([250,249,245])
-sky = np.broadcast_to(paper,(H,W,3)).copy()
-grain = np.random.default_rng(83).random((H,W))
-for k in range(2):
-    ridge = 124 + 18*k + 10*np.sin(x*.032+k*9)+7*np.sin(x*.081+k)+3*np.sin(x*.17)+1.2*np.sin(x*.82)
-    ridge += 21*np.exp(-((x-305)/148)**2)-12*(x/600)**3
-    mask = (y>ridge) & (grain<(.16+.18*k)*np.exp(-(y-ridge)/35))
-    sky[mask] = [161-39*k,155-40*k,141-37*k]
-sky[depth>=0] = [27,26,23]
-sky[(depth>=0)&(depth<1)] = [86,82,73]
-sky[(depth>1)&(grain<.08*np.exp(-depth/44))] = [82,77,68]
-background=image(sky)
-layer=Image.new('RGBA',(W,H))
-draw=ImageDraw.Draw(layer)
-# One column per week, Sunday at the horizon.
-for row in range(7):
-    for week in range(53):
-        day=start+timedelta(days=week*7+row)
-        if day not in days: continue
-        u=round(300+(week-26)*(9.85+.07*row))
-        v=round(144+(u-300)**2/1910+row*11)
-        level=days[day]
-        draw.ellipse((u-4,v-1,u+4,v+1),fill='#181713')
-        if not level:
-            draw.line((u-1,v-1,u+1,v-1),fill='#716e63')
-            draw.point((u,v-2),fill='#9e9886')
-            continue
-        dark,mid,light=[None,('#918a78','#ded7c4','#fffbed'),('#b69067','#f0ca91','#fff2d1'),('#952c1b','#d74b28','#ff9465'),('#aa2414','#fa5326','#ffbc8b')][level]
-        draw.line((u,v-5,u,v-1),fill='#b49d77')
-        h=9+level*2+rng.randrange(3)
-        for j in range(h-2):
-            w=min(4,int(j*.55)-(1 if j in (4,7,10) else 0))
-            w=max(0,w)
-            yy=v-h+j
-            draw.line((u-w-1,yy,u+w+1,yy),fill='#211e1b')
-            draw.line((u-w,yy,u+w,yy),fill=dark)
-            draw.line((u-w,yy,u,yy),fill=mid)
-            if j%3: draw.point((u-w,yy),fill=light)
-        draw.line((u,v-h,u,v-h+1),fill=light)
+# Sum GitHub's public day tooltips by week, including partial weeks.
+weeks = np.zeros(53)
+cells = re.findall(r'for="contribution-day-component-\d-(\d+)"[^>]*>([\d,]+) contributions? on', html)
+for week, value in cells:
+    weeks[int(week)] += int(value.replace(',', ''))
+if weeks.sum() != total:
+    raise ValueError("Weekly totals do not match the public calendar")
 
-# A red fox on the ridge.
-fox=['                    #   #  ','                   ### ##  ','##                 ####### ',' ###              ####.### ','  ##########  ###########..','   #####################   ','     #################     ','         ####    ####      ','         ##       ##       ','        ##         ##      ']
-for j,line in enumerate(fox):
-    for i,c in enumerate(line):
-        if c!=' ': draw.point((100+i,146+j),fill='#b52c19' if c=='#' else '#211e1b')
+W,H = 1200,454
+S = 3
+paper,ink,red = '#faf9f5','#201e1a','#b62f19'
+sheet = Image.new('RGB',(W*S,H*S),paper)
+g = ImageDraw.Draw(sheet)
 
-def label(s,baseline,size,colour):
-    f=ImageFont.truetype('fonts/Newsreader-Regular.ttf',size*2)
-    return f,s,baseline,colour
-labels=[label('gemchanger',84,60,'#191815'),label(f'{total:,} contributions in the last year',261,15,'#faf9f5')]
+def text(x,y,s,n,colour=ink,anchor='ls'):
+    f=ImageFont.truetype('fonts/Newsreader-Regular.ttf',n*S)
+    g.text((x*S,y*S),s,font=f,anchor=anchor,fill=colour)
 
-def flower(g,x,y,r,angle):
+def stroke(points,c,width=1):
+    g.line([(round(x*S),round(y*S)) for x,y in points],fill=c,width=round(width*S),joint='curve')
+
+text(48,112,'gemchanger',98)
+text(1148,84,f'{total:,}',53,anchor='rs')
+text(1148,117,'contributions over the past year',23,anchor='rs')
+
+# The vermilion line is the weekly series. Fine echoes below form a relief print.
+t=np.linspace(0,52,1101)
+u=np.minimum(t.astype(int),51)
+f=t-u
+weight=(1-np.cos(f*pi))/2
+heights=np.sqrt(weeks) * min(17.2, 154/max(1, np.sqrt(weeks.max())))
+height=heights[u]*(1-weight)+heights[u+1]*weight
+xs=t*1100/52+50
+def curve(q):
+    return 290+q*84-height*(1-q**1.5)*.88-8*np.sin(q*pi)*np.sin(t*.34+q*3)
+for i in range(19,0,-1):
+    q=i/19
+    stroke(zip(xs,curve(q)),ink,1.15 if i%5 else 1.5)
+top=curve(0)
+stroke(zip(xs,top),red,2)
+for k,h in enumerate(heights):
+    if not h: continue
+    x=50+k*1100/52
+    y=290-h*.88
+    r=3 if h<90 else 4.5
+    g.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=red)
+for i in range(371):
+    day=start+timedelta(days=i)
+    if day.day==1 and day<=end and i<355:
+        x=50+i/7*1100/52
+        stroke([(x,384),(x,390)],'#968b7d')
+        text(x,418,day.strftime('%b'),21,'#5f584f','ms')
+
+base=sheet.resize((W,H),Image.Resampling.LANCZOS)
+def flower(angle):
+    tile=Image.new('RGB',(160,160),paper)
+    pen=ImageDraw.Draw(tile)
     for n in range(12):
         a=angle+n*tau/12
         points=[]
-        for j in range(28):
-            t=j*tau/28
-            u,v=r*(.67+.34*cos(t)),r*.115*sin(t)
-            points.append((round(x+u*cos(a)-v*sin(a)),round(y+u*sin(a)+v*cos(a))))
-        g.polygon(points,fill='#b52c19')
-    d=round(r*.34)
-    g.ellipse((x-d,y-d,x+d,y+d),fill='#191815')
+        for j in range(36):
+            p=j*tau/36
+            x,y=69*(.67+.33*cos(p)),8*sin(p)
+            points.append((80+x*cos(a)-y*sin(a),80+x*sin(a)+y*cos(a)))
+        pen.polygon(points,fill=red)
+    pen.ellipse((57,57,103,103),fill=ink)
+    return tile.resize((80,80),Image.Resampling.LANCZOS)
 
-def render(phase):
-    im=background.copy()
-    g=ImageDraw.Draw(im)
-    for i in range(5):
-        u=round((phase/tau*720-60+i*14)%720-60)
-        v=round(115+4*sin(phase*3)+abs(i-2)*4)
-        lift=round(2*sin(phase*18+i))
-        g.line([(u-3,v-lift),(u,v+1),(u+3,v-lift)],fill='#39332c')
-    im.paste(layer,mask=layer.getchannel('A'))
-    im=im.resize((1200,560),Image.Resampling.NEAREST)
-    g=ImageDraw.Draw(im)
-    for f,s,b,c in labels:
-        g.text((600,b*2),s,font=f,fill=c,anchor='ms')
-    flower(g,1009,119,55,phase/12)
-    flower(g,262,78,27,-phase/12)
+def render(t):
+    im=base.copy()
+    im.paste(flower(t*tau/12),(565,16))
+    # A moving nib follows the data without obscuring the curve.
+    x=round(1100*t)
+    y=top[x]
+    r=round(10*min(1,t*18,(1-t)*18))
+    if r:
+        pen=ImageDraw.Draw(im)
+        pen.ellipse((50+x-r,y-r,50+x+r,y+r),fill=paper,outline=red,width=2)
+        pen.ellipse((46+x,y-4,54+x,y+4),fill=red)
     return im
 
-still=render(0)
-still.save('activity.png')
-frames=[render(tau*i/120) for i in range(120)]
-frames[0].save('activity.webp',save_all=True,append_images=frames[1:],duration=100,loop=0,lossless=True,method=2)
+render(0).save('activity.png')
+frames=[render(i/144) for i in range(144)]
+frames[0].save('activity.webp',save_all=True,append_images=frames[1:],duration=95,loop=0,lossless=True,method=2)
