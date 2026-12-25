@@ -2,20 +2,26 @@
 
 Imagine ten turbulent trading days followed by a quiet month. A 30-day window keeps all ten turbulent days in the sample for the first 20 quiet days. Each new quiet return just replaces another quiet return. That’s why the black line below barely moves.
 
+## Shock
+
 ![Average forecasts over 1,000 simulated paths. After session 10, the red line starts falling while the black line stays near 24% until session 31.](assets/shock.png)
 
 The shaded region marks the shock. Each point is the average forecast made **before** that session. The grey line is the annualized volatility used to generate the returns.
 
-## Two ways to remember the past
+## Sample
 
-- **30-day window.** Give each of the last 30 squared returns equal weight. Drop the oldest observation every day.
-- **Exponentially weighted moving average (EWMA).** Carry forward 94% of yesterday’s variance estimate and give 6% to the latest squared return. An observation loses half its weight in about 11 sessions.
+Each of 1,000 independent synthetic paths starts with 120 sessions at 10% annualized volatility. Volatility then rises to 40% for ten sessions and returns to 10% for 30 more. Daily returns are independent Gaussian draws with those prescribed scales.
+
+## Window
+
+Give each of the last 30 squared daily returns equal weight. Drop the oldest observation every day.
+## Decay
+
+The exponentially weighted moving average (EWMA) uses a decay factor of 0.94. Carry forward 94% of yesterday’s variance estimate and give 6% to the latest squared return. An observation loses half its weight in about 11 sessions.
 
 Both methods assume zero mean returns. I convert variance to annualized volatility by multiplying daily variance by 252 and taking the square root.
 
-## What happened
-
-Each of 1,000 independent synthetic paths starts with 120 sessions at 10% annualized volatility. Volatility then rises to 40% for ten sessions and returns to 10% for 30 more. Daily returns are independent Gaussian draws with those prescribed scales.
+## Results
 
 | Forecast period | 30-day window | EWMA |
 | --- | ---: | ---: |
