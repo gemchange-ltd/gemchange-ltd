@@ -24,7 +24,9 @@ I studied oil and gas finance and worked in private equity before moving into cr
 - Three essays on quantitative trading drew 13.7M+ views. My simulation guide inspired seven Python tools.
 - BlockBeats and PANews published my quant guide in Chinese. OneKey adapted it.
 
+I’m saving these four spots for milestones I’ve yet to reach.
+
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/milestones.png">
-  <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/milestones.webp" width="100%" alt="Past milestones include 30K followers and 100M+ views on X in six months, 20K+ Polymarket referrals and 10K+ coldvision waitlist signups.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/rosettes.png">
+  <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/rosettes.webp" width="100%" alt="Four animated black and red rosettes.">
 </picture>
