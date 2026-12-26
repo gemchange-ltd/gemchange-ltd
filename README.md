@@ -7,7 +7,7 @@ I studied oil and gas finance and worked in private equity before moving into cr
 
 **Now**
 
-- **Head of Growth** at <entropy.io>(https://entropy.io/trade)
+- **Head of Growth** at entropy.io
 - **Advisor** to a Private Equity Fund
 - **Founder** ADHD Capital, a private research group covering equities and crypto.
 
