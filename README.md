@@ -7,21 +7,20 @@ I studied oil and gas finance and worked in private equity before moving into cr
 
 **Now**
 
-- **Head of Growth** at entropy.io
-- **Advisor** to a private equity fund
-- On GitHub, I share Python experiments in quantitative finance and machine learning.
+- **Head of Growth** at <entropy.io>(https://entropy.io/trade)
+- **Advisor** to a Private Equity Fund
+- **Founder** ADHD Capital, a private research group covering equities and crypto.
 
 **Previously**
 
 - Founded **coldvision**, part of the Polymarket Builders program. We later stopped development.
-- Started **ADHD Capital**, a private research group covering equities and crypto.
-- Started in venture capital at **OC Ventures**, then worked as an in-house analyst. Later, I worked on buyouts and IPOs.
-- Helped build the early **Uniswap** community and joined **PROOF Collective**.
+- Started in venture capital at **OC Ventures**, then worked as an in-house analyst.
+- Helped build the early **Uniswap** community.
 
 **Past milestones**
 
 - My audience on X grew from zero to 30K in six months.
-- I ranked in the top 1% of Polymarket affiliates.
+- Top 1% of Polymarket affiliates.
 - Three essays on quantitative trading drew 13.7M+ views. My simulation guide inspired seven Python tools.
 - BlockBeats and PANews published my quant guide in Chinese. OneKey adapted it.
 
