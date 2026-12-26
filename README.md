@@ -3,28 +3,29 @@
   <img src="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/activity.webp" width="100%" alt="gemchanger — a year of GitHub contributions. The red line shows weekly contributions.">
 </picture>
 
-I write about quantitative trading and build market simulations in Python. I’m interested in who sets prices on prediction markets and when machine learning improves a forecast.
-
-**Quant writing**
-
-Three of my essays drew **13.7M+ views** on X.
-
-- **How to Simulate Like a Quant Desk** drew **3.98M views** and inspired **7 Python tools**.
-- **Who Competes in a Polymarket Order Book?** drew **935K views**.
-- **How I’d Become a Quant If I Had to Start Over Tomorrow** reached **8.87M views**. BlockBeats and PANews published it in Chinese, and OneKey adapted it.
+I studied oil and gas finance and worked in private equity before moving into crypto. When people started asking for my market notes, I began publishing them on X.
 
 **Experience**
 
-- **Head of Growth at entropy.io** and **advisor to a private equity fund**.
-- **Founder of ADHD Capital**, a private research group covering equities and crypto.
-- **Founder of coldvision**, a verified Polymarket builder. We reached **1,500+ daily users** before winding down.
-- I started in venture capital at **OC Ventures**, then worked as an in-house analyst. In private equity and investment banking, I worked on buyouts and IPO preparation.
+- **Head of Growth** at entropy.io
+- **Advisor** to a private equity fund
+- **Founder of coldvision**, a verified builder in the Polymarket Builders program
+- **Founder of ADHD Capital**, a private research group covering equities and crypto
+- **Private equity and investment banking** — buyouts and IPO preparation
+- **Venture capital** at OC Ventures, followed by an in-house analyst role
+- **Early crypto** — helped build the Uniswap community and joined PROOF Collective
 
-I also ranked in the **top 1% of Polymarket affiliates** and grew my audience on X from zero to **30K in six months**.
+**Milestones**
 
-**Current work**
+- **0 → 30K followers** and **100M+ views** on X in six months
+- **Top 1%** of Polymarket affiliates with **20K+** new users referred
+- **1,500+ daily users** at coldvision, **10K+** waitlist signups and **4M** views on product announcements
+- **13.7M+ views** across three essays on quantitative trading
+- **7 Python tools** inspired by my simulation guide
+- **BlockBeats** and **PANews** published my quant guide in Chinese. **OneKey** adapted it.
+- **Binance News** and **Bitget** cited my research. I also appeared on **Threadguy Live**.
 
-[How long does a volatility shock linger?](https://github.com/gemchange-ltd/gemchange-ltd/blob/main/volatility.md) compares two forecasts across 1,000 simulated markets. Next I want to see whether a neural network can beat both on historical data.
+**On GitHub** I share Python experiments in quantitative finance and machine learning.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/gemchange-ltd/gemchange-ltd/main/assets/record.png">

@@ -42,7 +42,7 @@ for week, value in cells:
 if weeks.sum() != total:
     raise ValueError("Weekly totals do not match the public calendar")
 
-W,H = 1200,454
+W,H = 1200,470
 S = 3
 paper,ink,red = '#faf9f5','#201e1a','#b62f19'
 sheet = Image.new('RGB',(W*S,H*S),paper)
@@ -59,33 +59,36 @@ text(48,112,'gemchanger',98)
 text(1148,84,f'{total:,}',53,anchor='rs')
 text(1148,117,'contributions over the past year',23,anchor='rs')
 
-# The vermilion line is the weekly series. Fine echoes below form a relief print.
-t=np.linspace(0,52,1101)
+# The back edge shows weekly counts. Each row increases the smoothing scale.
+t=np.linspace(0,52,1021)
 u=np.minimum(t.astype(int),51)
 f=t-u
 weight=(1-np.cos(f*pi))/2
-heights=np.sqrt(weeks) * min(17.2, 154/max(1, np.sqrt(weeks.max())))
-height=heights[u]*(1-weight)+heights[u+1]*weight
-xs=t*1100/52+50
-def curve(q):
-    return 290+q*84-height*(1-q**1.5)*.88-8*np.sin(q*pi)*np.sin(t*.34+q*3)
-for i in range(19,0,-1):
-    q=i/19
-    stroke(zip(xs,curve(q)),ink,1.15 if i%5 else 1.5)
-top=curve(0)
-stroke(zip(xs,top),red,2)
-for k,h in enumerate(heights):
-    if not h: continue
-    x=50+k*1100/52
-    y=290-h*.88
-    r=3 if h<90 else 4.5
-    g.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=red)
+scale=143/max(1,np.sqrt(weeks.max()))
+def surface(q):
+    sigma=0.2+q*3.3
+    delta=np.arange(53)[:,None]-np.arange(53)[None,:]
+    w=np.exp(-.5*(delta/sigma)**2)
+    z=np.sqrt((w@weeks)/w.sum(axis=1))*scale
+    y=292+111*q-(z[u]*(1-weight)+z[u+1]*weight)*(1-.42*q)
+    return np.column_stack((t*1020/52+126-76*q,y))
+rows=[surface(i/21) for i in range(22)]
+for i in range(0,1021,10):
+    stroke([row[i] for row in rows],'#a79e90',.8)
+for row in rows[1:]:
+    stroke(row,ink,1.15)
+stroke(rows[0],red,2.4)
+for i,amount in enumerate(weeks):
+    if amount:
+        x,y=rows[0][round(i*1020/52)]
+        r=3.6
+        g.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=red)
 for i in range(371):
     day=start+timedelta(days=i)
     if day.day==1 and day<=end and i<355:
-        x=50+i/7*1100/52
-        stroke([(x,384),(x,390)],'#968b7d')
-        text(x,418,day.strftime('%b'),21,'#5f584f','ms')
+        x=50+i/7*1020/52
+        stroke([(x,411),(x,416)],'#968b7d')
+        text(x,440,day.strftime('%b'),21,'#5f584f','ms')
 
 base=sheet.resize((W,H),Image.Resampling.LANCZOS)
 def flower(angle):
@@ -106,13 +109,12 @@ def render(t):
     im=base.copy()
     im.paste(flower(t*tau/12),(565,16))
     # A moving nib follows the data without obscuring the curve.
-    x=round(1100*t)
-    y=top[x]
+    x,y=rows[0][round(1020*t)]
     r=round(10*min(1,t*18,(1-t)*18))
     if r:
         pen=ImageDraw.Draw(im)
-        pen.ellipse((50+x-r,y-r,50+x+r,y+r),fill=paper,outline=red,width=2)
-        pen.ellipse((46+x,y-4,54+x,y+4),fill=red)
+        pen.ellipse((x-r,y-r,x+r,y+r),fill=paper,outline=red,width=2)
+        pen.ellipse((x-4,y-4,x+4,y+4),fill=red)
     return im
 
 render(0).save('activity.png')
